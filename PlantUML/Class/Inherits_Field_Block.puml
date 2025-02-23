@@ -1,0 +1,40 @@
+@startuml Field_Block
+
+' Apply top to bottom direction
+top to bottom direction
+
+' Define classes
+class Field_Block_Base {
+    +List<GameObject> GroundList
+    +List<GameObject> WallList
+    +List<GameObject> FixedWallList
+    +List<GameObject> BrokenList
+    +List<GameObject> ObjMoveList
+    +void SetupStage()
+    +void CreateField()
+    +void ClearBrokenList()
+    +void InsBrokenBlock(int x, int y, int z)
+    +void AddBrokenBlock(int randomRangeMax)
+    +void InsObjMove(int x, int y, int z, Library_Base.Direction randomDirection)
+    +bool IsFixedWallPosition(int x, int y, int z)
+    +bool IsAllWall(Vector3 v3)
+    +bool IsBroken(Vector3 v3)
+    +bool IsMatchObjMove(Vector3 targetPosition)
+    +bool IsMatch(Vector3 targetPosition, Material targetMaterial)
+    +void UpdateGroundExplosion(GameObject gObj)
+    +GameObject DequeueObject(string tag)
+    +void EnqueueObject(GameObject obj)
+    +void Rainbow(string sMaterialType)
+}
+
+
+
+' Define inheritance relationships
+Field_Block_Base <|-- Field_Block_CpuMode
+Field_Block_Base <|-- Field_Block_Online
+Field_Block_CpuMode <|-- Field_Block_Stage1
+Field_Block_CpuMode <|-- Field_Block_Stage2
+Field_Block_CpuMode <|-- Field_Block_Stage3
+Field_Block_CpuMode <|-- Field_Block_Stage4
+
+@enduml

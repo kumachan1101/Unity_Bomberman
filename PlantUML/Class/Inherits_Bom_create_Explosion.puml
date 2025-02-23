@@ -1,0 +1,30 @@
+@startuml Bom
+
+' Bom_Baseクラス
+class Bom_Base {
+    + void SetMoveDirection(Vector3 direction)
+    + void SetMaterialKind(string sParamMaterial)
+    + void CancelInvokeAndCallExplosion()
+    + void AbailableBomKick()
+    + void AbailableBomAttack(Vector3 direction)
+    + bool IsExplosion()
+    + void Explosion()
+}
+
+' BomBigBan_Baseクラス
+class BomBigBan_Base {
+    + bool XZ_Explosion(Vector3 basePosition, int x, int z)
+    + void Explosion()
+}
+
+' BomExplode_Baseクラス
+class BomExplode_Base {
+    + bool XorZ_Explosion(Vector3 v3Temp)
+}
+
+' クラス間の関連
+BomBigBan_Base --|> Bom_Base : Inherits
+BomExplode_Base --|> Bom_Base : Inherits
+Bom_Base --> Explosion_Base : create
+
+@enduml

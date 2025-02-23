@@ -1,0 +1,15 @@
+@startuml
+
+!define RECTANGLE class
+skinparam class {
+    BackgroundColor PaleGreen
+    BorderColor Black
+}
+RECTANGLE "Player_Base" {
+}
+"Player_Base" --> "PowerGage"
+"Player_Base" --> "PlayerAction"
+"Player_Base" --> "PlayerBom"
+"Player_Base" --> "BomControl"
+
+@enduml

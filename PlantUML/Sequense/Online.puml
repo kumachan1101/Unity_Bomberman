@@ -1,0 +1,65 @@
+@startuml
+actor Player as U
+participant "MatchmakingView" as MV
+participant "PhotonNetwork" as PN
+participant "RoomList" as RL
+participant "RoomButton" as RB
+participant "Field_Block_Base" as FBB
+participant "Field_Player_Base" as FPB
+
+== Lobby Join ==
+
+U -> MV : Start()
+activate MV
+MV -> MV : Initialize RoomButton List
+MV -> PN : JoinLobby()
+activate PN
+
+PN -> MV : OnJoinedLobby()
+deactivate PN
+MV -> MV : Enable RoomButton Interaction
+deactivate MV
+
+== Room List Update ==
+
+PN -> MV : OnRoomListUpdate(List<RoomInfo>)
+activate MV
+PN -> MV : OnRoomListUpdate(List<RoomInfo>)
+activate RL
+MV -> RL : RL.Update(changedRoomList)
+deactivate RL
+MV -> RB : Update RoomButton Display
+deactivate MV
+
+== Room Join ==
+
+U -> RB : OnButtonClick()
+activate RB
+RB -> MV : OnJoiningRoom()
+activate MV
+RB -> PN : JoinOrCreateRoom(RoomName, RoomOptions)
+activate PN
+
+PN -> MV : OnJoinedRoom()
+deactivate PN
+MV -> MV : UpdateRoom()
+MV -> FBB : CreateField()
+activate FBB
+MV -> FBB : SetupStage()
+MV -> FPB : SpawnPlayerObjects(myJoinOrder)
+activate FPB
+MV -> FPB : SetPlayerCnt(playerCount)
+deactivate FPB
+MV -> MV : Disable Matchmaking UI
+deactivate FBB
+deactivate MV
+deactivate RB
+
+== Room Join Failed ==
+
+PN -> MV : OnJoinRoomFailed(returnCode, message)
+activate MV
+MV -> MV : Enable RoomButton Interaction
+deactivate MV
+
+@enduml

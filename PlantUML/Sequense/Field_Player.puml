@@ -1,0 +1,23 @@
+@startuml
+actor User
+
+User -> Field_Player_Base : AddDummyPlayer()
+activate Field_Player_Base
+
+Field_Player_Base -> Field_Player_Base : PreAddDummyPlayer()
+alt PreAddDummyPlayer() == true
+    Field_Player_Base -> Field_Player_Base : GetPlayerNames()
+    Field_Player_Base -> Field_Player_Base : InstantiateCanvas()
+    Field_Player_Base -> Field_Player_Base : InstantiatePlayer()
+    
+    Field_Player_Base -> Player_Base : GetComponent<Player_Base>()
+    activate Player_Base
+    
+    Field_Player_Base -> Player_Base : AddComponent_RPC()
+    deactivate Player_Base
+    Field_Player_Base -> Field_Player_Base : PlayerDestroy(gPlayer)
+    
+    Field_Player_Base -> Field_Player_Base : StartCoroutine(DestroyComponentAndWait())
+end
+deactivate Field_Player_Base
+@enduml

@@ -1,0 +1,101 @@
+@startuml
+
+class Item {
+    - SoundManager soundManager
+    + void Reflection(GameObject gObj)
+}
+
+ItemPlayerBom --|> Item
+ItemAddBlock --|> Item
+ItemAddDummy --|> Item
+ItemBigBanBom --|> ItemPlayerBom
+ItemBomAttack --|> ItemPlayerBom
+ItemBomKick --|> ItemPlayerBom
+ItemBomUp --|> ItemPlayerBom
+ItemExplodeBom --|> ItemPlayerBom
+ItemFireUp --|> ItemPlayerBom
+ItemHeartUp --|> Item
+ItemRainbow --|> Item
+ItemSpeedUp --|> Item
+ItemWall --|> Item
+
+class ItemPlayerBom {
+    + ReqType GetReqType()
+}
+
+class ItemAddBlock {
+    + void Reflection(GameObject gObj)
+}
+
+class ItemAddDummy {
+    + void Reflection(GameObject gObj)
+}
+
+class ItemBigBanBom {
+    + ReqType GetReqType()
+}
+
+class ItemBomAttack {
+    + ReqType GetReqType()
+}
+
+class ItemBomKick {
+    + ReqType GetReqType()
+}
+
+class ItemBomUp {
+    + ReqType GetReqType()
+}
+
+class ItemExplodeBom {
+    + ReqType GetReqType()
+}
+
+class ItemFireUp {
+    + ReqType GetReqType()
+}
+
+class ItemHeartUp {
+    + void Reflection(GameObject gObj)
+}
+
+class ItemRainbow {
+    + void Reflection(GameObject gObj)
+}
+
+class ItemSpeedUp {
+    + void Reflection(GameObject gObj)
+}
+
+class ItemWall {
+    + void Reflection(GameObject gObj)
+}
+
+class ItemFactory {
+    + CreateItem Create(string itemName)
+}
+
+ItemControl_CpuMode --|> ItemControl
+ItemControl_Online --|> ItemControl
+ItemControl_TowerMode --|> ItemControl_CpuMode
+ItemControl ..> ItemFactory : uses
+ItemFactory ..> Item : creates
+
+class ItemControl {
+    - List ItemList
+    - List itemList
+    + void CreateItem_RPC(Vector3 v3)
+    + bool IsItem(Vector3 v3)
+}
+
+class ItemControl_CpuMode {
+    + void CreateItem_RPC(Vector3 v3)
+}
+
+class ItemControl_Online {
+    + void CreateItem_RPC(Vector3 v3)
+}
+
+class ItemControl_TowerMode {}
+
+@enduml

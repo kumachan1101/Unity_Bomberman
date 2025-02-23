@@ -1,0 +1,66 @@
+@startuml
+
+interface IPlayerActionStrategy {
+    +UpdateStrategy(): void
+    +DropBom(): void
+}
+
+abstract class BasePlayerActionStrategy {
+    +UpdateStrategy(): void
+    +DropBom(): void
+}
+
+class PlayerActionStrategy {
+    +UpdateStrategy(): void
+}
+
+class CpuPlayerActionStrategy {
+    +UpdateStrategy(): void
+}
+
+class PlayerAction {
+    +Start(): void
+    +CreatePlayerStrategy(): void
+    +IsAvailable(): bool
+    +Update(): void
+    +DropBom(): void
+}
+
+class PlayerAction_CpuMode {
+    +CreatePlayerStrategy(): void
+}
+
+class PlayerAction_Online {
+    +IsAvailable(): bool
+}
+
+class PlayerAnimation {
+    +SetWalking(isWalking: bool): void
+}
+
+class PlayerInput {
+    +IsInputActive(action: InputAction): bool
+    +UpdateInput(): void
+    +ClearInput(): void
+    +GetJoystickVector(): Vector3
+}
+
+class PlayerMovement {
+    +Move(direction: Vector3): void
+    +MoveClear(): void
+    +SpeedUp(): void
+    +GetCurrentPos(): Vector3
+}
+
+PlayerAction --> BasePlayerActionStrategy : Uses
+PlayerAction_CpuMode --|> PlayerAction : Inherits
+PlayerAction_Online --|> PlayerAction : Inherits
+CpuPlayerActionStrategy --|> BasePlayerActionStrategy : Inherits
+PlayerActionStrategy --|> BasePlayerActionStrategy : Inherits
+PlayerAction --> PlayerInput : Uses
+PlayerAction --> PlayerMovement : Uses
+PlayerMovement --> PlayerAnimation : Uses
+PlayerAnimation --> Animator : Uses
+IPlayerActionStrategy <|.. BasePlayerActionStrategy : Implements
+
+@enduml

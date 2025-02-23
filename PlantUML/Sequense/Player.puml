@@ -1,0 +1,61 @@
+@startuml
+
+actor Player
+
+== Initialization ==
+
+Player -> Player_Base : Awake()
+activate Player_Base
+Player_Base -> Player_Base : InitComponent()
+Player_Base -> Field_Player_Base : SetPlayerSetting(fieldPlayerBase.GetPlayerCnt())
+deactivate Player_Base
+
+== Update ==
+
+Player -> Player_Base : Update()
+activate Player_Base
+Player_Base -> Player_Base : UpdatePlayer()
+Player_Base -> PlayerAction : UpdateMovement()
+activate PlayerAction
+Player_Base -> Player_Base : UpdateKey()
+Player_Base -> Player_Base : UpdateJoyStick()
+Player_Base -> JoystickController : GetMoveVector()
+activate JoystickController
+JoystickController --> Player_Base : moveVector
+deactivate JoystickController
+Player_Base -> PlayerAction : playerMovement.Move(v3)
+deactivate PlayerAction
+deactivate Player_Base
+
+== Drop Bomb ==
+
+Player -> Player_Base : DropBom()
+activate Player_Base
+Player_Base -> Library_Base : GetPos(transform.position)
+activate Library_Base
+Library_Base --> Player_Base : position
+deactivate Library_Base
+Player_Base -> PlayerBom : IsBomAvailable(v3)
+activate PlayerBom
+PlayerBom --> Player_Base : bomAvailable
+deactivate PlayerBom
+Player_Base -> BomControl : DropBom(ref cPlayerBom, v3, direction)
+activate BomControl
+BomControl --> Player_Base : bomDropped
+deactivate BomControl
+deactivate Player_Base
+
+== Trigger Handling ==
+
+Player -> Player_Base : OnTriggerEnter(Collider other)
+activate Player_Base
+Player_Base -> Explosion_Base : GetDamage()
+activate Explosion_Base
+Explosion_Base --> Player_Base : damage
+deactivate Explosion_Base
+Player_Base -> Player_Base : SetDamage(iDamage)
+Player_Base -> Player_Base : IsDead()
+Player_Base -> Player_Base : DestroySync(this.gameObject)
+deactivate Player_Base
+
+@enduml

@@ -1,0 +1,38 @@
+@startuml
+
+!define RECTANGLE class
+skinparam class {
+    BackgroundColor PaleGreen
+    BorderColor Black
+}
+RECTANGLE "Player_Base" {
+    +void UpdateKey()
+    +void SetSlider(GameObject gCanvas)
+    +void DropBom()
+    +void HeartUp(int iHeart)
+    +PlayerBom GetPlayerBom()
+    +PlayerAction GetPlayerAction()
+    +void Wall()
+}
+
+RECTANGLE "Player" {
+    +void UpdateKey()
+}
+
+RECTANGLE "Player_Online" {
+    +void UpdateKey()
+}
+
+RECTANGLE "Player_CpuMode" {
+    +void UpdateKey()
+}
+
+RECTANGLE "Player_Online_Dummy" {
+    +void UpdateKey()
+}
+
+"Player_Base" <|-- "Player"
+"Player_Base" <|-- "Player_Online"
+"Player_Base" <|-- "Player_CpuMode"
+"Player_Online" <|-- "Player_Online_Dummy"
+@enduml

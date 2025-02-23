@@ -1,0 +1,32 @@
+@startuml Item_Player
+
+skinparam class {
+    BackgroundColor PaleGreen
+    BorderColor Black
+}
+
+class Item {
+    + virtual void Reflection(string objname)
+    + void OnTriggerEnter(Collider col)
+}
+
+class ItemSpeedUp {
+    + void Reflection(string objname)
+}
+
+class ItemHeartUp {
+    + void Reflection(string objname)
+}
+
+class ItemAddDummy {
+    + void Reflection(string objname)
+}
+
+Item <|-- ItemSpeedUp
+Item <|-- ItemHeartUp
+Item <|-- ItemAddDummy
+ItemSpeedUp --> PlayerAction : uses
+ItemHeartUp --> Player_Base : uses
+ItemAddDummy --> Field_Player_Base : uses
+
+@enduml

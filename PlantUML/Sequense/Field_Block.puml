@@ -1,0 +1,60 @@
+@startuml
+actor Player as U
+participant "Field_Block_Base" as FBB
+participant "PhotonNetwork" as PN
+participant "ExplosionManager" as EM
+participant "ObjectPooler_Base" as OPB
+
+== Initialization ==
+
+U -> FBB : Start()
+activate FBB
+FBB -> FBB : SetupStage()
+FBB -> FBB : CreateFixedBlock()
+FBB -> FBB : CreateField()
+FBB -> OPB : initialize_pool
+activate OPB
+OPB --> FBB : Pool Initialized
+deactivate OPB
+FBB -> EM : Initialize(objectPooler, cLibrary)
+activate EM
+EM --> FBB : Initialization Complete
+deactivate EM
+deactivate FBB
+
+== Broken Block Handling ==
+
+U -> FBB : AddBrokenBlock()
+activate FBB
+FBB -> FBB : AddBrokenBlockCoroutine()
+FBB -> FBB : InsBrokenBlock_RPC(x, y, z)
+FBB -> PN : InsBrokenBlock(x, y, z)
+deactivate FBB
+
+== Rainbow Handling ==
+
+U -> FBB : Rainbow_RPC(sMaterialType)
+activate FBB
+FBB -> PN : Rainbow(sMaterialType)
+FBB -> FBB : UpdateGroundExplosion(gObj)
+deactivate FBB
+
+== Object Pool Management ==
+
+U -> FBB : InstantiateInstancePool
+activate FBB
+FBB -> EM : DequeueObject(tag)
+activate EM
+EM --> FBB : Object Dequeued
+deactivate EM
+deactivate FBB
+
+U -> FBB : DestroyInstancePool
+activate FBB
+FBB -> EM : EnqueueObject(obj)
+activate EM
+EM --> FBB : Object Enqueued
+deactivate EM
+deactivate FBB
+
+@enduml

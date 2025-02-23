@@ -1,0 +1,71 @@
+@startuml Bom_Member
+
+' BomConfigurationクラス
+class BomConfiguration {
+    - int explosionNum
+    - BOM_KIND bomKind
+    - string materialType
+    + string GetMaterialType()
+    + void SetMaterialType(string materialType)
+    + int GetExplosionNum()
+    + void IncreaseExplosion()
+    + BOM_KIND GetBomKind()
+    + void SetBomKind(BOM_KIND bomKind)
+}
+
+' BomManagementクラス
+class BomManagement {
+    - List<GameObject> bomList
+    + void AddBom(GameObject bom)
+    + bool IsBomAvailable(Vector3 position, int maxBomNum)
+    - int GetCurrentBomNum()
+    - bool IsBomAtPosition(Vector3 position)
+}
+
+' BomStatusクラス
+class BomStatus {
+    - int bomNum
+    - bool canKick
+    - bool canAttack
+    - bool canBreakthrough
+    + int GetBomNum()
+    + void IncreaseBom()
+    + bool CanKick()
+    + void EnableKick()
+    + bool CanAttack()
+    + void EnableAttack()
+    + bool CanBreakthrough()
+    + void EnableBreakthrough()
+}
+
+' PlayerBomクラス
+class PlayerBom {
+    - BomConfiguration bomConfiguration
+    - BomStatus bomStatus
+    - BomManagement bomManagement
+    + string GetMaterialType()
+    + void SetMaterialType(string materialType)
+    + void IncreaseExplosion()
+    + void IncreaseBom()
+    + void EnableKick()
+    + void EnableAttack()
+    + void EnableBreakthrough()
+    + int GetExplosionNum()
+    + bool CanKick()
+    + bool CanAttack()
+    + bool CanBreakthrough()
+    + void AddBom(GameObject bom)
+    + bool IsBomAvailable(Vector3 position)
+    + BOM_KIND GetBomKind()
+    + void SetBomKind(BOM_KIND bomKind)
+    + BomConfiguration GetBomConfiguration()
+    + BomStatus GetBomStatus()
+    + BomManagement GetBomManagement()
+}
+
+' クラス間の関連
+PlayerBom --> BomConfiguration : uses
+PlayerBom --> BomStatus : uses
+PlayerBom --> BomManagement : uses
+
+@enduml

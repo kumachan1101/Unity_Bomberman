@@ -1,0 +1,1018 @@
+{
+  "version": 3,
+  "targets": {
+    ".NETStandard,Version=v2.1": {
+      "Assembly-CSharp/1.0.0": {
+        "type": "project",
+        "framework": ".NETStandard,Version=v2.1",
+        "dependencies": {
+          "PhotonChat": "1.0.0",
+          "PhotonRealtime": "1.0.0",
+          "PhotonUnityNetworking": "1.0.0",
+          "PhotonUnityNetworking.Demos": "1.0.0",
+          "PhotonUnityNetworking.Editor": "1.0.0",
+          "PhotonUnityNetworking.Utilities": "1.0.0",
+          "PhotonUnityNetworking.Utilities.Culling.Editor": "1.0.0",
+          "PhotonUnityNetworking.Utilities.PhotonPlayer.Editor": "1.0.0",
+          "PunDemos.DemoHubEditor": "1.0.0",
+          "PunDemos.DemoSlotcarEditor": "1.0.0",
+          "Unity.EditorCoroutines.Editor": "1.0.0",
+          "Unity.InputSystem": "1.0.0",
+          "Unity.Performance.Profile-Analyzer.Editor": "1.0.0",
+          "Unity.PlasticSCM.Editor": "1.0.0",
+          "Unity.Rider.Editor": "1.0.0",
+          "Unity.Services.Core": "1.0.0",
+          "Unity.Services.Core.Analytics": "1.0.0",
+          "Unity.Services.Core.Environments": "1.0.0",
+          "Unity.TestTools.CodeCoverage.Editor": "1.0.0",
+          "Unity.TestTools.CodeCoverage.Editor.OpenCover.Model": "1.0.0",
+          "Unity.TestTools.CodeCoverage.Editor.OpenCover.Mono.Reflection": "1.0.0",
+          "Unity.TextMeshPro": "1.0.0",
+          "Unity.TextMeshPro.Editor": "1.0.0",
+          "Unity.Timeline": "1.0.0",
+          "Unity.Timeline.Editor": "1.0.0",
+          "Unity.VSCode.Editor": "1.0.0",
+          "Unity.VisualScripting.Core": "1.0.0",
+          "Unity.VisualScripting.Core.Editor": "1.0.0",
+          "Unity.VisualScripting.Flow": "1.0.0",
+          "Unity.VisualScripting.Flow.Editor": "1.0.0",
+          "Unity.VisualScripting.SettingsProvider.Editor": "1.0.0",
+          "Unity.VisualScripting.Shared.Editor": "1.0.0",
+          "Unity.VisualScripting.State": "1.0.0",
+          "Unity.VisualScripting.State.Editor": "1.0.0",
+          "Unity.VisualStudio.Editor": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/Assembly-CSharp.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Assembly-CSharp.dll": {}
+        }
+      },
+      "PhotonChat/1.0.0": {
+        "type": "project",
+        "framework": ".NETStandard,Version=v2.1",
+        "compile": {
+          "bin/placeholder/PhotonChat.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/PhotonChat.dll": {}
+        }
+      },
+      "PhotonRealtime/1.0.0": {
+        "type": "project",
+        "framework": ".NETStandard,Version=v2.1",
+        "compile": {
+          "bin/placeholder/PhotonRealtime.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/PhotonRealtime.dll": {}
+        }
+      },
+      "PhotonUnityNetworking/1.0.0": {
+        "type": "project",
+        "framework": ".NETStandard,Version=v2.1",
+        "dependencies": {
+          "PhotonRealtime": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/PhotonUnityNetworking.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/PhotonUnityNetworking.dll": {}
+        }
+      },
+      "PhotonUnityNetworking.Demos/1.0.0": {
+        "type": "project",
+        "framework": ".NETStandard,Version=v2.1",
+        "dependencies": {
+          "PhotonRealtime": "1.0.0",
+          "PhotonUnityNetworking": "1.0.0",
+          "PhotonUnityNetworking.Utilities": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/PhotonUnityNetworking.Demos.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/PhotonUnityNetworking.Demos.dll": {}
+        }
+      },
+      "PhotonUnityNetworking.Editor/1.0.0": {
+        "type": "project",
+        "framework": ".NETStandard,Version=v2.1",
+        "dependencies": {
+          "PhotonRealtime": "1.0.0",
+          "PhotonUnityNetworking": "1.0.0",
+          "UnityEditor.TestRunner": "1.0.0",
+          "UnityEngine.TestRunner": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/PhotonUnityNetworking.Editor.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/PhotonUnityNetworking.Editor.dll": {}
+        }
+      },
+      "PhotonUnityNetworking.Utilities/1.0.0": {
+        "type": "project",
+        "framework": ".NETStandard,Version=v2.1",
+        "dependencies": {
+          "PhotonRealtime": "1.0.0",
+          "PhotonUnityNetworking": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/PhotonUnityNetworking.Utilities.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/PhotonUnityNetworking.Utilities.dll": {}
+        }
+      },
+      "PhotonUnityNetworking.Utilities.Culling.Editor/1.0.0": {
+        "type": "project",
+        "framework": ".NETStandard,Version=v2.1",
+        "dependencies": {
+          "PhotonUnityNetworking.Utilities": "1.0.0",
+          "UnityEditor.TestRunner": "1.0.0",
+          "UnityEngine.TestRunner": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/PhotonUnityNetworking.Utilities.Culling.Editor.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/PhotonUnityNetworking.Utilities.Culling.Editor.dll": {}
+        }
+      },
+      "PhotonUnityNetworking.Utilities.PhotonPlayer.Editor/1.0.0": {
+        "type": "project",
+        "framework": ".NETStandard,Version=v2.1",
+        "dependencies": {
+          "PhotonRealtime": "1.0.0",
+          "PhotonUnityNetworking": "1.0.0",
+          "PhotonUnityNetworking.Editor": "1.0.0",
+          "PhotonUnityNetworking.Utilities": "1.0.0",
+          "UnityEditor.TestRunner": "1.0.0",
+          "UnityEngine.TestRunner": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/PhotonUnityNetworking.Utilities.PhotonPlayer.Editor.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/PhotonUnityNetworking.Utilities.PhotonPlayer.Editor.dll": {}
+        }
+      },
+      "PunDemos.DemoHubEditor/1.0.0": {
+        "type": "project",
+        "framework": ".NETStandard,Version=v2.1",
+        "dependencies": {
+          "PhotonRealtime": "1.0.0",
+          "PhotonUnityNetworking": "1.0.0",
+          "UnityEditor.TestRunner": "1.0.0",
+          "UnityEngine.TestRunner": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/PunDemos.DemoHubEditor.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/PunDemos.DemoHubEditor.dll": {}
+        }
+      },
+      "PunDemos.DemoSlotcarEditor/1.0.0": {
+        "type": "project",
+        "framework": ".NETStandard,Version=v2.1",
+        "dependencies": {
+          "PhotonUnityNetworking.Demos": "1.0.0",
+          "UnityEditor.TestRunner": "1.0.0",
+          "UnityEngine.TestRunner": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/PunDemos.DemoSlotcarEditor.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/PunDemos.DemoSlotcarEditor.dll": {}
+        }
+      },
+      "Unity.EditorCoroutines.Editor/1.0.0": {
+        "type": "project",
+        "framework": ".NETStandard,Version=v2.1",
+        "dependencies": {
+          "UnityEditor.TestRunner": "1.0.0",
+          "UnityEngine.TestRunner": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/Unity.EditorCoroutines.Editor.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Unity.EditorCoroutines.Editor.dll": {}
+        }
+      },
+      "Unity.InputSystem/1.0.0": {
+        "type": "project",
+        "framework": ".NETStandard,Version=v2.1",
+        "compile": {
+          "bin/placeholder/Unity.InputSystem.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Unity.InputSystem.dll": {}
+        }
+      },
+      "Unity.Performance.Profile-Analyzer.Editor/1.0.0": {
+        "type": "project",
+        "framework": ".NETStandard,Version=v2.1",
+        "dependencies": {
+          "UnityEditor.TestRunner": "1.0.0",
+          "UnityEngine.TestRunner": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/Unity.Performance.Profile-Analyzer.Editor.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Unity.Performance.Profile-Analyzer.Editor.dll": {}
+        }
+      },
+      "Unity.PlasticSCM.Editor/1.0.0": {
+        "type": "project",
+        "framework": ".NETStandard,Version=v2.1",
+        "dependencies": {
+          "UnityEditor.TestRunner": "1.0.0",
+          "UnityEngine.TestRunner": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/Unity.PlasticSCM.Editor.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Unity.PlasticSCM.Editor.dll": {}
+        }
+      },
+      "Unity.Rider.Editor/1.0.0": {
+        "type": "project",
+        "framework": ".NETStandard,Version=v2.1",
+        "dependencies": {
+          "UnityEditor.TestRunner": "1.0.0",
+          "UnityEngine.TestRunner": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/Unity.Rider.Editor.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Unity.Rider.Editor.dll": {}
+        }
+      },
+      "Unity.Services.Core/1.0.0": {
+        "type": "project",
+        "framework": ".NETStandard,Version=v2.1",
+        "compile": {
+          "bin/placeholder/Unity.Services.Core.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Unity.Services.Core.dll": {}
+        }
+      },
+      "Unity.Services.Core.Analytics/1.0.0": {
+        "type": "project",
+        "framework": ".NETStandard,Version=v2.1",
+        "dependencies": {
+          "Unity.Services.Core": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/Unity.Services.Core.Analytics.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Unity.Services.Core.Analytics.dll": {}
+        }
+      },
+      "Unity.Services.Core.Environments/1.0.0": {
+        "type": "project",
+        "framework": ".NETStandard,Version=v2.1",
+        "dependencies": {
+          "Unity.Services.Core": "1.0.0",
+          "Unity.Services.Core.Internal": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/Unity.Services.Core.Environments.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Unity.Services.Core.Environments.dll": {}
+        }
+      },
+      "Unity.Services.Core.Internal/1.0.0": {
+        "type": "project",
+        "framework": ".NETStandard,Version=v2.1",
+        "dependencies": {
+          "Unity.Services.Core": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/Unity.Services.Core.Internal.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Unity.Services.Core.Internal.dll": {}
+        }
+      },
+      "Unity.Settings.Editor/1.0.0": {
+        "type": "project",
+        "framework": ".NETStandard,Version=v2.1",
+        "dependencies": {
+          "UnityEditor.TestRunner": "1.0.0",
+          "UnityEngine.TestRunner": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/Unity.Settings.Editor.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Unity.Settings.Editor.dll": {}
+        }
+      },
+      "Unity.TestTools.CodeCoverage.Editor/1.0.0": {
+        "type": "project",
+        "framework": ".NETStandard,Version=v2.1",
+        "dependencies": {
+          "Unity.Settings.Editor": "1.0.0",
+          "Unity.TestTools.CodeCoverage.Editor.OpenCover.Model": "1.0.0",
+          "Unity.TestTools.CodeCoverage.Editor.OpenCover.Mono.Reflection": "1.0.0",
+          "UnityEditor.TestRunner": "1.0.0",
+          "UnityEngine.TestRunner": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/Unity.TestTools.CodeCoverage.Editor.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Unity.TestTools.CodeCoverage.Editor.dll": {}
+        }
+      },
+      "Unity.TestTools.CodeCoverage.Editor.OpenCover.Model/1.0.0": {
+        "type": "project",
+        "framework": ".NETStandard,Version=v2.1",
+        "dependencies": {
+          "UnityEditor.TestRunner": "1.0.0",
+          "UnityEngine.TestRunner": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/Unity.TestTools.CodeCoverage.Editor.OpenCover.Model.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Unity.TestTools.CodeCoverage.Editor.OpenCover.Model.dll": {}
+        }
+      },
+      "Unity.TestTools.CodeCoverage.Editor.OpenCover.Mono.Reflection/1.0.0": {
+        "type": "project",
+        "framework": ".NETStandard,Version=v2.1",
+        "dependencies": {
+          "UnityEditor.TestRunner": "1.0.0",
+          "UnityEngine.TestRunner": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/Unity.TestTools.CodeCoverage.Editor.OpenCover.Mono.Reflection.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Unity.TestTools.CodeCoverage.Editor.OpenCover.Mono.Reflection.dll": {}
+        }
+      },
+      "Unity.TextMeshPro/1.0.0": {
+        "type": "project",
+        "framework": ".NETStandard,Version=v2.1",
+        "compile": {
+          "bin/placeholder/Unity.TextMeshPro.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Unity.TextMeshPro.dll": {}
+        }
+      },
+      "Unity.TextMeshPro.Editor/1.0.0": {
+        "type": "project",
+        "framework": ".NETStandard,Version=v2.1",
+        "dependencies": {
+          "Unity.TextMeshPro": "1.0.0",
+          "UnityEditor.TestRunner": "1.0.0",
+          "UnityEngine.TestRunner": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/Unity.TextMeshPro.Editor.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Unity.TextMeshPro.Editor.dll": {}
+        }
+      },
+      "Unity.Timeline/1.0.0": {
+        "type": "project",
+        "framework": ".NETStandard,Version=v2.1",
+        "compile": {
+          "bin/placeholder/Unity.Timeline.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Unity.Timeline.dll": {}
+        }
+      },
+      "Unity.Timeline.Editor/1.0.0": {
+        "type": "project",
+        "framework": ".NETStandard,Version=v2.1",
+        "dependencies": {
+          "Unity.Timeline": "1.0.0",
+          "UnityEditor.TestRunner": "1.0.0",
+          "UnityEngine.TestRunner": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/Unity.Timeline.Editor.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Unity.Timeline.Editor.dll": {}
+        }
+      },
+      "Unity.VisualScripting.Core/1.0.0": {
+        "type": "project",
+        "framework": ".NETStandard,Version=v2.1",
+        "dependencies": {
+          "Unity.InputSystem": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/Unity.VisualScripting.Core.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Unity.VisualScripting.Core.dll": {}
+        }
+      },
+      "Unity.VisualScripting.Core.Editor/1.0.0": {
+        "type": "project",
+        "framework": ".NETStandard,Version=v2.1",
+        "dependencies": {
+          "Unity.VisualScripting.Core": "1.0.0",
+          "UnityEditor.TestRunner": "1.0.0",
+          "UnityEngine.TestRunner": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/Unity.VisualScripting.Core.Editor.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Unity.VisualScripting.Core.Editor.dll": {}
+        }
+      },
+      "Unity.VisualScripting.Flow/1.0.0": {
+        "type": "project",
+        "framework": ".NETStandard,Version=v2.1",
+        "dependencies": {
+          "Unity.InputSystem": "1.0.0",
+          "Unity.VisualScripting.Core": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/Unity.VisualScripting.Flow.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Unity.VisualScripting.Flow.dll": {}
+        }
+      },
+      "Unity.VisualScripting.Flow.Editor/1.0.0": {
+        "type": "project",
+        "framework": ".NETStandard,Version=v2.1",
+        "dependencies": {
+          "Unity.InputSystem": "1.0.0",
+          "Unity.VisualScripting.Core": "1.0.0",
+          "Unity.VisualScripting.Core.Editor": "1.0.0",
+          "Unity.VisualScripting.Flow": "1.0.0",
+          "UnityEditor.TestRunner": "1.0.0",
+          "UnityEngine.TestRunner": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/Unity.VisualScripting.Flow.Editor.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Unity.VisualScripting.Flow.Editor.dll": {}
+        }
+      },
+      "Unity.VisualScripting.SettingsProvider.Editor/1.0.0": {
+        "type": "project",
+        "framework": ".NETStandard,Version=v2.1",
+        "dependencies": {
+          "Unity.VisualScripting.Core": "1.0.0",
+          "Unity.VisualScripting.Core.Editor": "1.0.0",
+          "Unity.VisualScripting.Flow": "1.0.0",
+          "Unity.VisualScripting.Flow.Editor": "1.0.0",
+          "Unity.VisualScripting.State": "1.0.0",
+          "UnityEditor.TestRunner": "1.0.0",
+          "UnityEngine.TestRunner": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/Unity.VisualScripting.SettingsProvider.Editor.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Unity.VisualScripting.SettingsProvider.Editor.dll": {}
+        }
+      },
+      "Unity.VisualScripting.Shared.Editor/1.0.0": {
+        "type": "project",
+        "framework": ".NETStandard,Version=v2.1",
+        "dependencies": {
+          "Unity.VisualScripting.Core": "1.0.0",
+          "Unity.VisualScripting.Core.Editor": "1.0.0",
+          "Unity.VisualScripting.Flow": "1.0.0",
+          "Unity.VisualScripting.Flow.Editor": "1.0.0",
+          "Unity.VisualScripting.State": "1.0.0",
+          "Unity.VisualScripting.State.Editor": "1.0.0",
+          "UnityEditor.TestRunner": "1.0.0",
+          "UnityEngine.TestRunner": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/Unity.VisualScripting.Shared.Editor.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Unity.VisualScripting.Shared.Editor.dll": {}
+        }
+      },
+      "Unity.VisualScripting.State/1.0.0": {
+        "type": "project",
+        "framework": ".NETStandard,Version=v2.1",
+        "dependencies": {
+          "Unity.VisualScripting.Core": "1.0.0",
+          "Unity.VisualScripting.Flow": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/Unity.VisualScripting.State.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Unity.VisualScripting.State.dll": {}
+        }
+      },
+      "Unity.VisualScripting.State.Editor/1.0.0": {
+        "type": "project",
+        "framework": ".NETStandard,Version=v2.1",
+        "dependencies": {
+          "Unity.VisualScripting.Core": "1.0.0",
+          "Unity.VisualScripting.Core.Editor": "1.0.0",
+          "Unity.VisualScripting.Flow": "1.0.0",
+          "Unity.VisualScripting.Flow.Editor": "1.0.0",
+          "Unity.VisualScripting.State": "1.0.0",
+          "UnityEditor.TestRunner": "1.0.0",
+          "UnityEngine.TestRunner": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/Unity.VisualScripting.State.Editor.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Unity.VisualScripting.State.Editor.dll": {}
+        }
+      },
+      "Unity.VisualStudio.Editor/1.0.0": {
+        "type": "project",
+        "framework": ".NETStandard,Version=v2.1",
+        "dependencies": {
+          "UnityEditor.TestRunner": "1.0.0",
+          "UnityEngine.TestRunner": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/Unity.VisualStudio.Editor.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Unity.VisualStudio.Editor.dll": {}
+        }
+      },
+      "Unity.VSCode.Editor/1.0.0": {
+        "type": "project",
+        "framework": ".NETStandard,Version=v2.1",
+        "dependencies": {
+          "UnityEditor.TestRunner": "1.0.0",
+          "UnityEngine.TestRunner": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/Unity.VSCode.Editor.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Unity.VSCode.Editor.dll": {}
+        }
+      },
+      "UnityEditor.TestRunner/1.0.0": {
+        "type": "project",
+        "framework": ".NETStandard,Version=v2.1",
+        "dependencies": {
+          "UnityEngine.TestRunner": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/UnityEditor.TestRunner.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/UnityEditor.TestRunner.dll": {}
+        }
+      },
+      "UnityEngine.TestRunner/1.0.0": {
+        "type": "project",
+        "framework": ".NETStandard,Version=v2.1",
+        "compile": {
+          "bin/placeholder/UnityEngine.TestRunner.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/UnityEngine.TestRunner.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Assembly-CSharp/1.0.0": {
+      "type": "project",
+      "path": "Assembly-CSharp.csproj",
+      "msbuildProject": "Assembly-CSharp.csproj"
+    },
+    "PhotonChat/1.0.0": {
+      "type": "project",
+      "path": "PhotonChat.csproj",
+      "msbuildProject": "PhotonChat.csproj"
+    },
+    "PhotonRealtime/1.0.0": {
+      "type": "project",
+      "path": "PhotonRealtime.csproj",
+      "msbuildProject": "PhotonRealtime.csproj"
+    },
+    "PhotonUnityNetworking/1.0.0": {
+      "type": "project",
+      "path": "PhotonUnityNetworking.csproj",
+      "msbuildProject": "PhotonUnityNetworking.csproj"
+    },
+    "PhotonUnityNetworking.Demos/1.0.0": {
+      "type": "project",
+      "path": "PhotonUnityNetworking.Demos.csproj",
+      "msbuildProject": "PhotonUnityNetworking.Demos.csproj"
+    },
+    "PhotonUnityNetworking.Editor/1.0.0": {
+      "type": "project",
+      "path": "PhotonUnityNetworking.Editor.csproj",
+      "msbuildProject": "PhotonUnityNetworking.Editor.csproj"
+    },
+    "PhotonUnityNetworking.Utilities/1.0.0": {
+      "type": "project",
+      "path": "PhotonUnityNetworking.Utilities.csproj",
+      "msbuildProject": "PhotonUnityNetworking.Utilities.csproj"
+    },
+    "PhotonUnityNetworking.Utilities.Culling.Editor/1.0.0": {
+      "type": "project",
+      "path": "PhotonUnityNetworking.Utilities.Culling.Editor.csproj",
+      "msbuildProject": "PhotonUnityNetworking.Utilities.Culling.Editor.csproj"
+    },
+    "PhotonUnityNetworking.Utilities.PhotonPlayer.Editor/1.0.0": {
+      "type": "project",
+      "path": "PhotonUnityNetworking.Utilities.PhotonPlayer.Editor.csproj",
+      "msbuildProject": "PhotonUnityNetworking.Utilities.PhotonPlayer.Editor.csproj"
+    },
+    "PunDemos.DemoHubEditor/1.0.0": {
+      "type": "project",
+      "path": "PunDemos.DemoHubEditor.csproj",
+      "msbuildProject": "PunDemos.DemoHubEditor.csproj"
+    },
+    "PunDemos.DemoSlotcarEditor/1.0.0": {
+      "type": "project",
+      "path": "PunDemos.DemoSlotcarEditor.csproj",
+      "msbuildProject": "PunDemos.DemoSlotcarEditor.csproj"
+    },
+    "Unity.EditorCoroutines.Editor/1.0.0": {
+      "type": "project",
+      "path": "Unity.EditorCoroutines.Editor.csproj",
+      "msbuildProject": "Unity.EditorCoroutines.Editor.csproj"
+    },
+    "Unity.InputSystem/1.0.0": {
+      "type": "project",
+      "path": "Unity.InputSystem.csproj",
+      "msbuildProject": "Unity.InputSystem.csproj"
+    },
+    "Unity.Performance.Profile-Analyzer.Editor/1.0.0": {
+      "type": "project",
+      "path": "Unity.Performance.Profile-Analyzer.Editor.csproj",
+      "msbuildProject": "Unity.Performance.Profile-Analyzer.Editor.csproj"
+    },
+    "Unity.PlasticSCM.Editor/1.0.0": {
+      "type": "project",
+      "path": "Unity.PlasticSCM.Editor.csproj",
+      "msbuildProject": "Unity.PlasticSCM.Editor.csproj"
+    },
+    "Unity.Rider.Editor/1.0.0": {
+      "type": "project",
+      "path": "Unity.Rider.Editor.csproj",
+      "msbuildProject": "Unity.Rider.Editor.csproj"
+    },
+    "Unity.Services.Core/1.0.0": {
+      "type": "project",
+      "path": "Unity.Services.Core.csproj",
+      "msbuildProject": "Unity.Services.Core.csproj"
+    },
+    "Unity.Services.Core.Analytics/1.0.0": {
+      "type": "project",
+      "path": "Unity.Services.Core.Analytics.csproj",
+      "msbuildProject": "Unity.Services.Core.Analytics.csproj"
+    },
+    "Unity.Services.Core.Environments/1.0.0": {
+      "type": "project",
+      "path": "Unity.Services.Core.Environments.csproj",
+      "msbuildProject": "Unity.Services.Core.Environments.csproj"
+    },
+    "Unity.Services.Core.Internal/1.0.0": {
+      "type": "project",
+      "path": "Unity.Services.Core.Internal.csproj",
+      "msbuildProject": "Unity.Services.Core.Internal.csproj"
+    },
+    "Unity.Settings.Editor/1.0.0": {
+      "type": "project",
+      "path": "Unity.Settings.Editor.csproj",
+      "msbuildProject": "Unity.Settings.Editor.csproj"
+    },
+    "Unity.TestTools.CodeCoverage.Editor/1.0.0": {
+      "type": "project",
+      "path": "Unity.TestTools.CodeCoverage.Editor.csproj",
+      "msbuildProject": "Unity.TestTools.CodeCoverage.Editor.csproj"
+    },
+    "Unity.TestTools.CodeCoverage.Editor.OpenCover.Model/1.0.0": {
+      "type": "project",
+      "path": "Unity.TestTools.CodeCoverage.Editor.OpenCover.Model.csproj",
+      "msbuildProject": "Unity.TestTools.CodeCoverage.Editor.OpenCover.Model.csproj"
+    },
+    "Unity.TestTools.CodeCoverage.Editor.OpenCover.Mono.Reflection/1.0.0": {
+      "type": "project",
+      "path": "Unity.TestTools.CodeCoverage.Editor.OpenCover.Mono.Reflection.csproj",
+      "msbuildProject": "Unity.TestTools.CodeCoverage.Editor.OpenCover.Mono.Reflection.csproj"
+    },
+    "Unity.TextMeshPro/1.0.0": {
+      "type": "project",
+      "path": "Unity.TextMeshPro.csproj",
+      "msbuildProject": "Unity.TextMeshPro.csproj"
+    },
+    "Unity.TextMeshPro.Editor/1.0.0": {
+      "type": "project",
+      "path": "Unity.TextMeshPro.Editor.csproj",
+      "msbuildProject": "Unity.TextMeshPro.Editor.csproj"
+    },
+    "Unity.Timeline/1.0.0": {
+      "type": "project",
+      "path": "Unity.Timeline.csproj",
+      "msbuildProject": "Unity.Timeline.csproj"
+    },
+    "Unity.Timeline.Editor/1.0.0": {
+      "type": "project",
+      "path": "Unity.Timeline.Editor.csproj",
+      "msbuildProject": "Unity.Timeline.Editor.csproj"
+    },
+    "Unity.VisualScripting.Core/1.0.0": {
+      "type": "project",
+      "path": "Unity.VisualScripting.Core.csproj",
+      "msbuildProject": "Unity.VisualScripting.Core.csproj"
+    },
+    "Unity.VisualScripting.Core.Editor/1.0.0": {
+      "type": "project",
+      "path": "Unity.VisualScripting.Core.Editor.csproj",
+      "msbuildProject": "Unity.VisualScripting.Core.Editor.csproj"
+    },
+    "Unity.VisualScripting.Flow/1.0.0": {
+      "type": "project",
+      "path": "Unity.VisualScripting.Flow.csproj",
+      "msbuildProject": "Unity.VisualScripting.Flow.csproj"
+    },
+    "Unity.VisualScripting.Flow.Editor/1.0.0": {
+      "type": "project",
+      "path": "Unity.VisualScripting.Flow.Editor.csproj",
+      "msbuildProject": "Unity.VisualScripting.Flow.Editor.csproj"
+    },
+    "Unity.VisualScripting.SettingsProvider.Editor/1.0.0": {
+      "type": "project",
+      "path": "Unity.VisualScripting.SettingsProvider.Editor.csproj",
+      "msbuildProject": "Unity.VisualScripting.SettingsProvider.Editor.csproj"
+    },
+    "Unity.VisualScripting.Shared.Editor/1.0.0": {
+      "type": "project",
+      "path": "Unity.VisualScripting.Shared.Editor.csproj",
+      "msbuildProject": "Unity.VisualScripting.Shared.Editor.csproj"
+    },
+    "Unity.VisualScripting.State/1.0.0": {
+      "type": "project",
+      "path": "Unity.VisualScripting.State.csproj",
+      "msbuildProject": "Unity.VisualScripting.State.csproj"
+    },
+    "Unity.VisualScripting.State.Editor/1.0.0": {
+      "type": "project",
+      "path": "Unity.VisualScripting.State.Editor.csproj",
+      "msbuildProject": "Unity.VisualScripting.State.Editor.csproj"
+    },
+    "Unity.VisualStudio.Editor/1.0.0": {
+      "type": "project",
+      "path": "Unity.VisualStudio.Editor.csproj",
+      "msbuildProject": "Unity.VisualStudio.Editor.csproj"
+    },
+    "Unity.VSCode.Editor/1.0.0": {
+      "type": "project",
+      "path": "Unity.VSCode.Editor.csproj",
+      "msbuildProject": "Unity.VSCode.Editor.csproj"
+    },
+    "UnityEditor.TestRunner/1.0.0": {
+      "type": "project",
+      "path": "UnityEditor.TestRunner.csproj",
+      "msbuildProject": "UnityEditor.TestRunner.csproj"
+    },
+    "UnityEngine.TestRunner/1.0.0": {
+      "type": "project",
+      "path": "UnityEngine.TestRunner.csproj",
+      "msbuildProject": "UnityEngine.TestRunner.csproj"
+    }
+  },
+  "projectFileDependencyGroups": {
+    ".NETStandard,Version=v2.1": [
+      "Assembly-CSharp >= 1.0.0",
+      "PhotonChat >= 1.0.0",
+      "PhotonRealtime >= 1.0.0",
+      "PhotonUnityNetworking >= 1.0.0",
+      "PhotonUnityNetworking.Demos >= 1.0.0",
+      "PhotonUnityNetworking.Editor >= 1.0.0",
+      "PhotonUnityNetworking.Utilities >= 1.0.0",
+      "PhotonUnityNetworking.Utilities.Culling.Editor >= 1.0.0",
+      "PhotonUnityNetworking.Utilities.PhotonPlayer.Editor >= 1.0.0",
+      "PunDemos.DemoHubEditor >= 1.0.0",
+      "PunDemos.DemoSlotcarEditor >= 1.0.0",
+      "Unity.EditorCoroutines.Editor >= 1.0.0",
+      "Unity.InputSystem >= 1.0.0",
+      "Unity.Performance.Profile-Analyzer.Editor >= 1.0.0",
+      "Unity.PlasticSCM.Editor >= 1.0.0",
+      "Unity.Rider.Editor >= 1.0.0",
+      "Unity.Services.Core >= 1.0.0",
+      "Unity.Services.Core.Analytics >= 1.0.0",
+      "Unity.Services.Core.Environments >= 1.0.0",
+      "Unity.TestTools.CodeCoverage.Editor >= 1.0.0",
+      "Unity.TestTools.CodeCoverage.Editor.OpenCover.Model >= 1.0.0",
+      "Unity.TestTools.CodeCoverage.Editor.OpenCover.Mono.Reflection >= 1.0.0",
+      "Unity.TextMeshPro >= 1.0.0",
+      "Unity.TextMeshPro.Editor >= 1.0.0",
+      "Unity.Timeline >= 1.0.0",
+      "Unity.Timeline.Editor >= 1.0.0",
+      "Unity.VSCode.Editor >= 1.0.0",
+      "Unity.VisualScripting.Core >= 1.0.0",
+      "Unity.VisualScripting.Core.Editor >= 1.0.0",
+      "Unity.VisualScripting.Flow >= 1.0.0",
+      "Unity.VisualScripting.Flow.Editor >= 1.0.0",
+      "Unity.VisualScripting.SettingsProvider.Editor >= 1.0.0",
+      "Unity.VisualScripting.Shared.Editor >= 1.0.0",
+      "Unity.VisualScripting.State >= 1.0.0",
+      "Unity.VisualScripting.State.Editor >= 1.0.0",
+      "Unity.VisualStudio.Editor >= 1.0.0",
+      "UnityEditor.TestRunner >= 1.0.0",
+      "UnityEngine.TestRunner >= 1.0.0"
+    ]
+  },
+  "packageFolders": {
+    "C:\\Users\\kumac\\.nuget\\packages\\": {},
+    "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder": {}
+  },
+  "project": {
+    "version": "1.0.0",
+    "restore": {
+      "projectUniqueName": "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\Assembly-CSharp-Editor.csproj",
+      "projectName": "Assembly-CSharp-Editor",
+      "projectPath": "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\Assembly-CSharp-Editor.csproj",
+      "packagesPath": "C:\\Users\\kumac\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\Temp\\obj\\Debug\\Assembly-CSharp-Editor\\",
+      "projectStyle": "PackageReference",
+      "fallbackFolders": [
+        "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
+      ],
+      "configFilePaths": [
+        "C:\\Users\\kumac\\AppData\\Roaming\\NuGet\\NuGet.Config"
+      ],
+      "originalTargetFrameworks": [
+        "netstandard2.1"
+      ],
+      "sources": {
+        "https://api.nuget.org/v3/index.json": {}
+      },
+      "frameworks": {
+        "netstandard2.1": {
+          "targetAlias": "netstandard2.1",
+          "projectReferences": {
+            "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\Assembly-CSharp.csproj": {
+              "projectPath": "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\Assembly-CSharp.csproj"
+            },
+            "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\PhotonChat.csproj": {
+              "projectPath": "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\PhotonChat.csproj"
+            },
+            "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\PhotonRealtime.csproj": {
+              "projectPath": "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\PhotonRealtime.csproj"
+            },
+            "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\PhotonUnityNetworking.csproj": {
+              "projectPath": "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\PhotonUnityNetworking.csproj"
+            },
+            "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\PhotonUnityNetworking.Demos.csproj": {
+              "projectPath": "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\PhotonUnityNetworking.Demos.csproj"
+            },
+            "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\PhotonUnityNetworking.Editor.csproj": {
+              "projectPath": "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\PhotonUnityNetworking.Editor.csproj"
+            },
+            "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\PhotonUnityNetworking.Utilities.csproj": {
+              "projectPath": "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\PhotonUnityNetworking.Utilities.csproj"
+            },
+            "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\PhotonUnityNetworking.Utilities.Culling.Editor.csproj": {
+              "projectPath": "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\PhotonUnityNetworking.Utilities.Culling.Editor.csproj"
+            },
+            "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\PhotonUnityNetworking.Utilities.PhotonPlayer.Editor.csproj": {
+              "projectPath": "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\PhotonUnityNetworking.Utilities.PhotonPlayer.Editor.csproj"
+            },
+            "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\PunDemos.DemoHubEditor.csproj": {
+              "projectPath": "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\PunDemos.DemoHubEditor.csproj"
+            },
+            "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\PunDemos.DemoSlotcarEditor.csproj": {
+              "projectPath": "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\PunDemos.DemoSlotcarEditor.csproj"
+            },
+            "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\Unity.EditorCoroutines.Editor.csproj": {
+              "projectPath": "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\Unity.EditorCoroutines.Editor.csproj"
+            },
+            "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\Unity.InputSystem.csproj": {
+              "projectPath": "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\Unity.InputSystem.csproj"
+            },
+            "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\Unity.Performance.Profile-Analyzer.Editor.csproj": {
+              "projectPath": "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\Unity.Performance.Profile-Analyzer.Editor.csproj"
+            },
+            "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\Unity.PlasticSCM.Editor.csproj": {
+              "projectPath": "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\Unity.PlasticSCM.Editor.csproj"
+            },
+            "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\Unity.Rider.Editor.csproj": {
+              "projectPath": "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\Unity.Rider.Editor.csproj"
+            },
+            "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\Unity.Services.Core.Analytics.csproj": {
+              "projectPath": "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\Unity.Services.Core.Analytics.csproj"
+            },
+            "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\Unity.Services.Core.csproj": {
+              "projectPath": "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\Unity.Services.Core.csproj"
+            },
+            "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\Unity.Services.Core.Environments.csproj": {
+              "projectPath": "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\Unity.Services.Core.Environments.csproj"
+            },
+            "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\Unity.TestTools.CodeCoverage.Editor.csproj": {
+              "projectPath": "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\Unity.TestTools.CodeCoverage.Editor.csproj"
+            },
+            "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\Unity.TestTools.CodeCoverage.Editor.OpenCover.Model.csproj": {
+              "projectPath": "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\Unity.TestTools.CodeCoverage.Editor.OpenCover.Model.csproj"
+            },
+            "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\Unity.TestTools.CodeCoverage.Editor.OpenCover.Mono.Reflection.csproj": {
+              "projectPath": "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\Unity.TestTools.CodeCoverage.Editor.OpenCover.Mono.Reflection.csproj"
+            },
+            "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\Unity.TextMeshPro.csproj": {
+              "projectPath": "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\Unity.TextMeshPro.csproj"
+            },
+            "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\Unity.TextMeshPro.Editor.csproj": {
+              "projectPath": "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\Unity.TextMeshPro.Editor.csproj"
+            },
+            "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\Unity.Timeline.csproj": {
+              "projectPath": "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\Unity.Timeline.csproj"
+            },
+            "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\Unity.Timeline.Editor.csproj": {
+              "projectPath": "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\Unity.Timeline.Editor.csproj"
+            },
+            "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\Unity.VisualScripting.Core.csproj": {
+              "projectPath": "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\Unity.VisualScripting.Core.csproj"
+            },
+            "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\Unity.VisualScripting.Core.Editor.csproj": {
+              "projectPath": "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\Unity.VisualScripting.Core.Editor.csproj"
+            },
+            "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\Unity.VisualScripting.Flow.csproj": {
+              "projectPath": "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\Unity.VisualScripting.Flow.csproj"
+            },
+            "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\Unity.VisualScripting.Flow.Editor.csproj": {
+              "projectPath": "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\Unity.VisualScripting.Flow.Editor.csproj"
+            },
+            "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\Unity.VisualScripting.SettingsProvider.Editor.csproj": {
+              "projectPath": "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\Unity.VisualScripting.SettingsProvider.Editor.csproj"
+            },
+            "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\Unity.VisualScripting.Shared.Editor.csproj": {
+              "projectPath": "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\Unity.VisualScripting.Shared.Editor.csproj"
+            },
+            "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\Unity.VisualScripting.State.csproj": {
+              "projectPath": "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\Unity.VisualScripting.State.csproj"
+            },
+            "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\Unity.VisualScripting.State.Editor.csproj": {
+              "projectPath": "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\Unity.VisualScripting.State.Editor.csproj"
+            },
+            "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\Unity.VisualStudio.Editor.csproj": {
+              "projectPath": "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\Unity.VisualStudio.Editor.csproj"
+            },
+            "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\Unity.VSCode.Editor.csproj": {
+              "projectPath": "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\Unity.VSCode.Editor.csproj"
+            },
+            "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\UnityEditor.TestRunner.csproj": {
+              "projectPath": "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\UnityEditor.TestRunner.csproj"
+            },
+            "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\UnityEngine.TestRunner.csproj": {
+              "projectPath": "C:\\Users\\kumac\\OneDrive\\デスクトップ\\desktop\\unity\\Bomberman\\UnityEngine.TestRunner.csproj"
+            }
+          }
+        }
+      },
+      "warningProperties": {
+        "warnAsError": [
+          "NU1605"
+        ]
+      }
+    },
+    "frameworks": {
+      "netstandard2.1": {
+        "targetAlias": "netstandard2.1",
+        "imports": [
+          "net461",
+          "net462",
+          "net47",
+          "net471",
+          "net472",
+          "net48",
+          "net481"
+        ],
+        "assetTargetFallback": true,
+        "warn": true,
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.100\\RuntimeIdentifierGraph.json"
+      }
+    }
+  }
+}

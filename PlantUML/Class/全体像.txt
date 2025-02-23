@@ -1,0 +1,58 @@
+public class BomBigBan_Base : Bom_Base
+{
+}
+
+public class BomExplode_Base : Bom_Base
+{
+}
+
+public class Bom_Base : MonoBehaviourPunCallbacks
+{
+    public GameObject ExplosionPrefab;
+    protected Field_Block_Base cField;
+	protected MaterialManager cMaterialMng;
+	protected InstanceManager_Base cInsManager;
+}
+
+public class Explosion_Base : MonoBehaviourPunCallbacks
+{
+    protected Field_Block_Base cField;
+    private SoundManager soundManager;
+    private PhotonTransformView transformView;
+}
+public class Field_Block_Base:MonoBehaviourPunCallbacks 
+{
+    public GameObject FixedWallPrefab;
+    public GameObject GroundPrefab;
+    public GameObject BrokenPrefab;
+    public GameObject GroundExplosionPrefab;
+    public GameObject ObjMovePrefab;
+    public List<GameObject> GroundList = new List<GameObject>();
+    public List<GameObject> WallList = new List<GameObject>();
+    public List<GameObject> FixedWallList = new List<GameObject>();
+    public List<GameObject> BrokenList = new List<GameObject>();
+    public List<GameObject> ObjMoveList = new List<GameObject>();
+    protected ExplosionManager explosionManager;
+}
+public class Field_Player_Base : MonoBehaviourPunCallbacks {
+}
+public abstract class InstanceManager_Base : MonoBehaviour
+{
+}
+public abstract class ObjectPooler_Base : MonoBehaviour
+{
+    [SerializeField] public List<Pool> pools;
+    protected Queue<GameObject> objectPoolQueue;
+    protected Dictionary<string, GameObject> prefabByTag;
+	protected MaterialManager materialManager;
+}
+public class Player_Base : MonoBehaviourPunCallbacks
+{
+    protected Rigidbody rigidBody;
+    protected Transform myTransform;
+    protected Animator animator;
+    public PowerGage cPowerGage;
+    protected PlayerBom cPlayerBom;
+    public PlayerAction cPlayerAction;
+	protected BomControl cBomControl;
+}

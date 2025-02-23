@@ -1,0 +1,25 @@
+@startuml Item_Field_Block_Base
+
+skinparam class {
+    BackgroundColor PaleGreen
+    BorderColor Black
+}
+
+class Item {
+    + virtual void Reflection(string objname)
+    + void OnTriggerEnter(Collider col)
+}
+
+class ItemRainbow {
+    + void Reflection(string objname)
+}
+
+class ItemAddBlock {
+    + void Reflection(string objname)
+}
+Item <|-- ItemRainbow
+Item <|-- ItemAddBlock
+ItemRainbow --> Field_Block_Base : uses
+ItemAddBlock --> Field_Block_Base : uses
+
+@enduml

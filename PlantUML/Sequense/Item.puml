@@ -1,0 +1,69 @@
+@startuml
+actor Player
+
+participant "ItemControl" as IC
+participant "PhotonView" as PV
+
+== Initialization ==
+
+Player -> IC : Awake()
+activate IC
+IC -> IC : Resources.Load("item_fire")
+IC -> IC : Resources.Load("item_bom")
+IC -> IC : Resources.Load("item_explode")
+IC -> IC : Resources.Load("item_bigban")
+IC -> IC : Resources.Load("item_speedup")
+IC -> IC : Resources.Load("item_bomkick")
+IC -> IC : Resources.Load("item_bomattack")
+IC -> IC : Resources.Load("item_wall")
+IC -> IC : Resources.Load("item_rainbow")
+IC -> IC : Resources.Load("item_heart")
+IC -> IC : Resources.Load("item_addblock")
+IC -> IC : Resources.Load("item_adddummy")
+deactivate IC
+
+== Create Random Item ==
+
+Player -> IC : CreateRandItem(v3)
+activate IC
+IC -> PV : GetComponent<PhotonView>()
+activate PV
+PV --> IC : PhotonView
+deactivate PV
+IC -> IC : Random.Range(ABILITY_FIRE_UP, ABILITY_RANGE)
+IC -> IC : Create(eItem)
+activate IC
+IC -> IC : CreateItem_RPC(eItem, v3)
+deactivate IC
+
+== Create Item ==
+
+IC -> IC : Create(ABILITY)
+activate IC
+IC --> IC : gItem (Prefab based on Ability)
+deactivate IC
+
+== Create Item RPC ==
+
+IC -> IC : CreateItem_RPC(ABILITY, Vector3)
+activate IC
+IC --> IC : RPC Call
+deactivate IC
+
+== Get Item List Number ==
+
+Player -> IC : GetItemListNum()
+activate IC
+IC -> IC : Iterate through ItemList
+IC --> Player : int iLen
+deactivate IC
+
+== Check Item ==
+
+Player -> IC : IsItem(v3)
+activate IC
+IC -> IC : Iterate through ItemList
+IC --> Player : bool result
+deactivate IC
+
+@enduml

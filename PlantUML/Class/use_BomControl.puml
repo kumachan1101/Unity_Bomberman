@@ -1,0 +1,21 @@
+@startuml
+
+' クラス定義
+class BomControl {
+    - BomPrefab: GameObject
+    + DropBom(ref PlayerBom cPlayerBom, Vector3 v3, Vector3 direction): void
+    - MakeBom_RPC(BomParameters bomParams): void
+    + CancelInvokeAndCallExplosion(): void
+    # AddComponent_BomExplode(GameObject gBom): Bom_Base
+    # AddComponent_BomBigBan(GameObject gBom): Bom_Base
+    # AddComponent_Bom(GameObject gBom): Bom_Base
+}
+
+class Bom_Base {
+}
+
+
+' 関係
+BomControl -> Bom_Base : Create
+
+@enduml

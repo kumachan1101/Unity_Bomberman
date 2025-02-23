@@ -1,0 +1,33 @@
+@startuml Item_BomStatus
+skinparam class {
+    BackgroundColor PaleGreen
+    BorderColor Black
+}
+
+class Item {
+    + virtual void Reflection(string objname)
+    + void OnTriggerEnter(Collider col)
+}
+
+
+class ItemBomKick {
+    + void Reflection(string objname)
+}
+
+class ItemBomAttack {
+    + void Reflection(string objname)
+}
+
+class ItemBomUp {
+    + void Reflection(string objname)
+}
+
+Item <|-- ItemBomKick
+Item <|-- ItemBomAttack
+Item <|-- ItemBomUp
+ItemBomKick --> BomStatus : uses
+ItemBomAttack --> BomStatus : uses
+ItemBomUp --> BomStatus : uses
+
+
+@enduml

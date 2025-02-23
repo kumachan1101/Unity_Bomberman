@@ -1,0 +1,43 @@
+@startuml
+top to bottom direction
+
+' クラス定義
+class Bom_Base {
+}
+
+class Explosion_Base {
+}
+
+class Field_Block_Base {
+    - GroundList: List<GameObject>
+    - WallList: List<GameObject>
+    - FixedWallList: List<GameObject>
+    - BrokenList: List<GameObject>
+}
+
+class Field_Player_Base {
+}
+
+class ExplosionManager {
+}
+
+class GameManager {
+}
+
+class Player_Base {
+}
+
+class BomControl {
+}
+
+
+Field_Player_Base --> Player_Base : Uses
+GameManager -> Field_Block_Base : create
+GameManager -> Field_Player_Base : create
+Bom_Base --> MaterialManager : Uses
+Player_Base --> BomControl : Uses
+BomControl -> Bom_Base : create
+Bom_Base -> Explosion_Base : create
+ExplosionManager --> Explosion_Base : Uses
+
+@enduml

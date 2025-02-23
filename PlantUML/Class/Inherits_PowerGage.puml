@@ -1,0 +1,28 @@
+@startuml
+
+skinparam class {
+    BackgroundColor PaleGreen
+    BorderColor Black
+}
+
+' PowerGage_CpuModeクラスを表示
+class PowerGage_CpuMode {
+}
+
+' PowerGageクラスを表示
+class PowerGage {
+    - Slider cSlider
+    + void SetDamage(int iDamage)
+    + void HeartUp(int iHeart)
+    + void init(Color cColor, Vector3 v3)
+    + bool IsDead()
+    - void SetDamage_RPC(int iDamage)
+    - void HeartUp_RPC(int iHeart)
+    - void SyncSetDamage(int iDamage)
+    - void SyncHeartUp(int iHeart)
+}
+
+' 継承関係を示す
+PowerGage_CpuMode -|> PowerGage
+
+@enduml

@@ -1,0 +1,121 @@
+@startuml
+
+== Initialization ==
+
+participant "Bom_Base" as BB
+participant "Field_Block_Base" as FBB
+participant "Library_Base" as LB
+participant "MaterialManager" as MM
+
+BB -> FBB : Awake() \n GameObject.Find("Field").GetComponent<Field_Block_Base>()
+activate BB
+FBB --> BB : Field_Block_Base
+deactivate BB
+deactivate FBB
+
+BB -> LB : Awake() \n GameObject.Find("Library").GetComponent<Library_Base>()
+activate BB
+LB --> BB : Library_Base
+deactivate BB
+deactivate LB
+
+BB -> MM : Awake() \n GameObject.Find("MaterialManager").GetComponent<MaterialManager>()
+activate BB
+MM --> BB : MaterialManager
+deactivate BB
+deactivate MM
+
+== Start ==
+
+BB -> BB : Start()
+activate BB
+BB -> BB : GetComponent<Renderer>()
+activate BB
+BB -> MM : GetMaterialOfType(sMaterialKind)
+activate MM
+MM --> BB : Material
+deactivate MM
+BB -> BB : SetRendererMaterial(newMaterial)
+BB -> BB : init()
+deactivate BB
+deactivate BB
+
+== Set Move Direction ==
+
+BB -> BB : SetMoveDirection(direction)
+activate BB
+BB --> BB : moveDirection = direction
+deactivate BB
+
+== Cancel Invoke and Call Explosion ==
+
+BB -> BB : CancelInvokeAndCallExplosion()
+activate BB
+BB -> BB : CancelInvoke(nameof(Explosion))
+BB -> BB : Explosion()
+deactivate BB
+
+== Update ==
+
+BB -> BB : Update()
+activate BB
+BB -> BB : CheckForCollision()
+deactivate BB
+
+== Explosion ==
+
+BB -> BB : Explosion()
+activate BB
+BB -> LB : GetPos(transform.position)
+activate LB
+LB --> BB : Position
+deactivate LB
+BB -> LB : IsPositionAndName(v3, "Explosion")
+activate LB
+LB --> BB : GameObject
+deactivate LB
+BB -> IMB : DestroyInstancePool(gExplosion)
+activate IMB
+IMB --> BB : Confirmation
+deactivate IMB
+BB -> IMB : InstantiateInstancePool(v3)
+activate IMB
+IMB --> BB : GameObject
+deactivate IMB
+BB -> BB : X_Explosion(i*(-1))
+BB -> BB : X_Explosion(i)
+BB -> BB : Z_Explosion(i*(-1))
+BB -> BB : Z_Explosion(i)
+BB -> IMB : DestroyInstance(this.gameObject)
+deactivate BB
+
+== OnTriggerEnter ==
+
+BB -> BB : OnTriggerEnter(Collider other)
+activate BB
+BB --> BB : CancelInvokeAndCallExplosion()
+deactivate BB
+
+== OnTriggerExit ==
+
+BB -> BB : OnTriggerExit(Collider other)
+activate BB
+BB -> SC : GetComponent<SphereCollider>().isTrigger = false
+deactivate BB
+
+== AbailableBomKick ==
+
+BB -> BB : AbailableBomKick()
+activate BB
+BB --> BB : isMoving = true
+deactivate BB
+
+== AbailableBomAttack ==
+
+BB -> BB : AbailableBomAttack(direction)
+activate BB
+BB --> BB : isMoving = true
+BB -> BB : SetMoveDirection(direction)
+deactivate BB
+
+@enduml

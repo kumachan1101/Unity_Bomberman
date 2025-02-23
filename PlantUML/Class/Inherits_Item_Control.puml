@@ -1,0 +1,27 @@
+@startuml ItemControl
+
+skinparam class {
+    BackgroundColor PaleGreen
+    BorderColor Black
+}
+
+class ItemControl {
+    + int GetItemListNum()
+    + bool IsItem(Vector3 v3)
+    + void CreateRandItem(Vector3 v3)
+    + GameObject Create(ItemControl.ABILITY eItem)
+}
+
+class ItemControl_CpuMode {
+    + void CreateItem(ItemControl.ABILITY eRand, Vector3 v3)
+}
+
+class ItemControl_Online {
+    + void CreateItem_RPC(ItemControl.ABILITY eRand, Vector3 v3)
+    + void CreateItem(ItemControl.ABILITY eRand, Vector3 v3)
+}
+
+ItemControl <|-- ItemControl_CpuMode
+ItemControl <|-- ItemControl_Online
+
+@enduml

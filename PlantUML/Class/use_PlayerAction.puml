@@ -1,0 +1,73 @@
+@startuml
+
+skinparam class {
+    BackgroundColor PaleGreen
+    BorderColor Black
+}
+
+' PlayerActionクラスを表示
+class PlayerAction {
+    - PlayerMovement playerMovement
+    - PlayerInput playerInput
+    - PlayerMaterial playerMaterial
+    - Transform myTransform
+    - Field_Block_Base cField
+    + PlayerAction(ref Rigidbody rb, ref Transform tf)
+    + void SetMaterialType(string sParamMaterialType)
+    + void UpdateMovement()
+    + void MoveClear()
+    + void SpeedUp()
+    + void MoveUp()
+    + void MoveDown()
+    + void MoveRight()
+    + void MoveLeft()
+    - void CanMove()
+    - void UpdatePlayerMovement()
+}
+
+' PlayerAnimationクラスを表示
+class PlayerAnimation {
+    - Animator animator
+    + PlayerAnimation(Transform myTransform)
+    + void SetWalking(bool isWalking)
+}
+
+' PlayerInputクラスを表示
+class PlayerInput {
+    + bool pushBtnUp
+    + bool pushBtnDown
+    + bool pushBtnLeft
+    + bool pushBtnRight
+    + bool pushBtnEnter
+    + void UpdateInput()
+    + void ClearInput()
+}
+
+' PlayerMovementクラスを表示
+class PlayerMovement {
+    - Rigidbody rigidBody
+    - Transform myTransform
+    - float moveSpeed
+    - PlayerAnimation playerAnimation
+    + PlayerMovement(Rigidbody rb, Transform tf)
+    + void Move(Vector3 direction)
+    + void MoveClear()
+    + void SpeedUp()
+}
+
+' PlayerMaterialクラスを表示
+class PlayerMaterial {
+    - Material cMaterial
+    + void SetMaterialType(string sParamMaterialType)
+    + Material GetMaterial()
+}
+
+' クラス間のメンバー関係を示す
+PlayerAction -down-> PlayerMovement : playerMovement
+PlayerAction -down-> PlayerInput : playerInput
+PlayerAction -down-> PlayerMaterial : playerMaterial
+PlayerAction -down-> Field_Block_Base : cField
+PlayerMovement -down-> PlayerAnimation : playerAnimation
+PlayerMaterial -down-> MaterialManager : cMaterialMng
+
+@enduml

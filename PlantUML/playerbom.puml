@@ -1,0 +1,30 @@
+@startuml
+class BomConfigurationManagerBase {
+    +Request(reqType: ReqType): void
+    +Get(): object
+}
+
+class BomConfigurationBase {
+    -value: object
+    +Request(): void
+    +Get(): object
+}
+BomConfigurationFactory --> BomConfigurationBase : create
+BomConfigurationManagerBase "1" o-- "1" BomConfigurationBase : manages
+BomConfigurationManagerBase --> BomConfigurationFactory : use
+
+BomConfigurationManagerBase <|-- BomConfigurationBomAttackManager
+BomConfigurationManagerBase <|-- BomConfigurationBomKickManager
+BomConfigurationManagerBase <|-- BomConfigurationFireUpManager
+BomConfigurationManagerBase <|-- BomConfigurationMaterialTypeManager
+
+
+BomConfigurationBase <|-- BomConfigurationFireUp
+BomConfigurationBase <|-- BomConfigurationBomAttack
+BomConfigurationBase <|-- BomConfigurationBomKick
+BomConfigurationBase <|-- BomConfigurationBomUp
+BomConfigurationBase <|-- BomConfigurationMaterialType1
+BomConfigurationBase <|-- BomConfigurationMaterialType2
+BomConfigurationBase <|-- BomConfigurationMaterialType3
+BomConfigurationBase <|-- BomConfigurationMaterialType4
+@enduml

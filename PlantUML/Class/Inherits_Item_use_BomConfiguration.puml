@@ -1,0 +1,33 @@
+@startuml Item_BomConfiguration
+
+skinparam class {
+    BackgroundColor PaleGreen
+    BorderColor Black
+}
+
+class Item {
+    + virtual void Reflection(string objname)
+    + void OnTriggerEnter(Collider col)
+}
+
+class ItemExplodeBom {
+    + void Reflection(string objname)
+}
+
+class ItemBigBanBom {
+    + void Reflection(string objname)
+}
+class ItemFireUp {
+    + void Reflection(string objname)
+}
+
+
+Item <|-- ItemExplodeBom
+Item <|-- ItemBigBanBom
+Item <|-- ItemFireUp
+ItemExplodeBom --> BomConfiguration : uses
+ItemBigBanBom --> BomConfiguration : uses
+ItemFireUp --> BomConfiguration : uses
+
+
+@enduml

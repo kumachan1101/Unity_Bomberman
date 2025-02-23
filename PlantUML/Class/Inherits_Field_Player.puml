@@ -1,0 +1,18 @@
+@startuml Field_Player
+
+skinparam class {
+    BackgroundColor PaleGreen
+    BorderColor Black
+}
+abstract class Field_Player_Base {
+    +int GetIndex()
+    +void SetPlayerPositions()
+    +string GetBomMaterial(Vector3 target, int index)
+}
+
+
+Field_Player_Base <|-- Field_Player_Stage1
+Field_Player_Base <|-- Field_Player_Stage2
+Field_Player_Base <|-- Field_Player_Stage3
+Field_Player_Base <|-- Field_Player_Stage4
+@enduml
