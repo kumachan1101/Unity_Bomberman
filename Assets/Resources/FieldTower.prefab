@@ -13,7 +13,8 @@ GameObject:
   - component: {fileID: -6380034444563042658}
   - component: {fileID: 9099168262734022766}
   - component: {fileID: -6654984147407012068}
-  - component: {fileID: 7825756598407631688}
+  - component: {fileID: 7608240323576511608}
+  - component: {fileID: -5683188700981896533}
   m_Layer: 0
   m_Name: FieldTower
   m_TagString: Untagged
@@ -95,7 +96,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2da1e8e0458e6ed4fb82744967cf3207, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &7825756598407631688
+--- !u!114 &7608240323576511608
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -104,6 +105,18 @@ MonoBehaviour:
   m_GameObject: {fileID: 1470312503591779761}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e6eef070db8480c46b03fdae0a51abda, type: 3}
+  m_Script: {fileID: 11500000, guid: d07fb289aaf93664bb3c7ce0ca33d74e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &-5683188700981896533
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1470312503591779761}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa5c35d224c78f8459fae6e6e01d94a3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 

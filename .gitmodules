@@ -1,0 +1,4 @@
+[submodule "Assets/Scripts"]
+	path = Assets/Scripts
+	url = https://github.com/kumachan1101/UnityCode_Bomberman.git
+	branch = master

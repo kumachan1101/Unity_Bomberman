@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: -3127416705126480486}
   - component: {fileID: -6380034444563042658}
   - component: {fileID: 8919694872781956116}
+  - component: {fileID: -4390204739488591778}
   m_Layer: 0
   m_Name: FieldCpuMode
   m_TagString: Untagged
@@ -91,5 +92,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e6eef070db8480c46b03fdae0a51abda, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &-4390204739488591778
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1470312503591779761}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa5c35d224c78f8459fae6e6e01d94a3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
