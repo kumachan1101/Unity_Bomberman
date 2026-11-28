@@ -1,0 +1,56 @@
+# Unity generated folders
+/[Ll]ibrary/
+/[Ll]ibrary_/
+/[Tt]emp/
+/[Oo]bj/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# Generated IDE files
+/.vscode/
+/.vs/
+/.idea/
+/*.csproj
+/*.sln
+/*.suo
+/*.user
+/*.userprefs
+/*.pidb
+/*.booproj
+/*.svd
+/*.pdb
+/*.mdb
+/*.opendb
+/*.VC.db
+
+# Unity installation/runtime copies
+/MonoBleedingEdge/
+/UnityPlayer.dll
+/WinPixEventRuntime.dll
+/Assets/MonoBleedingEdge/
+/Assets/MonoBleedingEdge.meta
+/Assets/Packages/
+/Assets/Packages.meta
+/Assets/Proj/
+/Assets/Proj.meta
+
+# Generated reports
+/Assets/PrefabByScript.csv
+/Assets/PrefabByScript.csv.meta
+/Assets/ScriptByPrefab.csv
+/Assets/ScriptByPrefab.csv.meta
+
+# Local archives and build output
+/Other/
+/WebGL/
+/WebGL_Github/
+/Build/
+/Builds/
+
+# Common Unity build artifacts
+*.apk
+*.aab
+*.app
+*.unitypackage
