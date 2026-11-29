@@ -9,7 +9,6 @@
     <link rel="stylesheet" href="TemplateData/style.css">
   </head>
   <body>
-    <div id="release-date" aria-label="公開日 2026年11月29日">公開日: 2026-11-29</div>
     <div id="unity-container" class="unity-desktop">
       <canvas id="unity-canvas" width=960 height=600></canvas>
       <div id="unity-loading-bar">
@@ -59,11 +58,11 @@
       }
 
       var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/WebGL-stage-audio-v17.loader.js";
+      var loaderUrl = buildUrl + "/WebGL-mobile-audio-v20.loader.js";
       var config = {
-        dataUrl: buildUrl + "/WebGL-stage-audio-v17.data",
-        frameworkUrl: buildUrl + "/WebGL-stage-audio-v17.framework.js",
-        codeUrl: buildUrl + "/WebGL-stage-audio-v17.wasm",
+        dataUrl: buildUrl + "/WebGL-mobile-audio-v20.data",
+        frameworkUrl: buildUrl + "/WebGL-mobile-audio-v20.framework.js",
+        codeUrl: buildUrl + "/WebGL-mobile-audio-v20.wasm",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "DefaultCompany",
         productName: "Bomberman",
@@ -79,16 +78,62 @@
       // config.matchWebGLToCanvasSize = false;
 
       // Bomberman responsive mobile canvas
-      // Resume Web Audio during the browser's real input event. Unity 2021 can
-      // otherwise report audio as enabled while the browser context is suspended.
-      function resumeBombermanWebAudio() {
+      // Resume Unity's own Web Audio context directly inside the trusted browser
+      // event. A SendMessage round-trip is too late for Safari/iOS and some Android
+      // browsers, even though Unity may still report SOUND ON.
+      function notifyBombermanAudio(methodName) {
         try {
           if (bombermanUnityInstance) {
-            bombermanUnityInstance.SendMessage(
-              'SoundManager', 'UnlockAudioFromBrowserGesture');
+            bombermanUnityInstance.SendMessage('SoundManager', methodName);
           }
         } catch (error) {
           // The Unity instance may still be loading; the next input retries.
+        }
+      }
+
+      function showBombermanAudioReady() {
+        var button = document.querySelector('#audio-unlock-button');
+        if (button) {
+          button.textContent = '🔊 音声 ON';
+          button.classList.add('audio-ready');
+          window.setTimeout(function() { button.classList.add('audio-hidden'); }, 1100);
+        }
+      }
+
+      function resumeBombermanWebAudio() {
+        var context = window.bombermanUnityAudioContext || null;
+        if (!context) {
+          notifyBombermanAudio('UnlockAudioFromBrowserGesture');
+          return;
+        }
+
+        var confirmReady = function() {
+          window.bombermanAudioContextState = context.state;
+          if (context.state === 'running') {
+            showBombermanAudioReady();
+            notifyBombermanAudio('ConfirmBrowserAudioRunning');
+          }
+        };
+
+        try {
+          // A one-sample silent source is required by older iOS WebKit versions.
+          var buffer = context.createBuffer(1, 1, context.sampleRate || 44100);
+          var source = context.createBufferSource();
+          source.buffer = buffer;
+          source.connect(context.destination);
+          source.start(0);
+
+          var pending = context.resume();
+          notifyBombermanAudio('UnlockAudioFromBrowserGesture');
+          if (pending && pending.then) {
+            pending.then(confirmReady).catch(function() {
+              window.bombermanAudioContextState = context.state;
+            });
+          } else {
+            confirmReady();
+          }
+        } catch (error) {
+          window.bombermanAudioContextState = context.state;
         }
       }
 
@@ -165,5 +210,7 @@
       };
       document.body.appendChild(script);
     </script>
-  </body>
+      <div id="release-info" aria-label="公開情報">公開日: 2026-11-29<br>Version v1.8.0</div>
+    <button id="audio-unlock-button" type="button">🔊 タップして音声を開始</button>
+</body>
 </html>
