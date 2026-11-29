@@ -6,12 +6,12 @@
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <title>Unity WebGL Player | Bomberman</title>
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
-    <link rel="stylesheet" href="TemplateData/style.css?v=20261128">
+    <link rel="stylesheet" href="TemplateData/style.css">
   </head>
   <body>
+    <div id="release-date" aria-label="公開日 2026年11月29日">公開日: 2026-11-29</div>
     <div id="unity-container" class="unity-desktop">
       <canvas id="unity-canvas" width=960 height=600></canvas>
-      <div id="release-date" aria-label="公開日 2026年11月29日">公開日: 2026-11-29</div>
       <div id="unity-loading-bar">
         <div id="unity-logo"></div>
         <div id="unity-progress-bar-empty">
@@ -32,6 +32,7 @@
       var progressBarFull = document.querySelector("#unity-progress-bar-full");
       var fullscreenButton = document.querySelector("#unity-fullscreen-button");
       var warningBanner = document.querySelector("#unity-warning");
+      var bombermanUnityInstance = null;
 
       // Shows a temporary message banner/ribbon for a few seconds, or
       // a permanent error message on top of the canvas if type=='error'.
@@ -58,11 +59,11 @@
       }
 
       var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/WebGL-impact-effects.loader.js";
+      var loaderUrl = buildUrl + "/WebGL-stage-audio-v16.loader.js";
       var config = {
-        dataUrl: buildUrl + "/WebGL-impact-effects.data",
-        frameworkUrl: buildUrl + "/WebGL-impact-effects.framework.js",
-        codeUrl: buildUrl + "/WebGL-impact-effects.wasm",
+        dataUrl: buildUrl + "/WebGL-stage-audio-v16.data",
+        frameworkUrl: buildUrl + "/WebGL-stage-audio-v16.framework.js",
+        codeUrl: buildUrl + "/WebGL-stage-audio-v16.wasm",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "DefaultCompany",
         productName: "Bomberman",
@@ -78,6 +79,27 @@
       // config.matchWebGLToCanvasSize = false;
 
       // Bomberman responsive mobile canvas
+      // Resume Web Audio during the browser's real input event. Unity 2021 can
+      // otherwise report audio as enabled while the browser context is suspended.
+      function resumeBombermanWebAudio() {
+        try {
+          if (bombermanUnityInstance) {
+            bombermanUnityInstance.SendMessage(
+              'SoundManager', 'UnlockAudioFromBrowserGesture');
+          }
+        } catch (error) {
+          // The Unity instance may still be loading; the next input retries.
+        }
+      }
+
+      window.addEventListener('pointerdown', resumeBombermanWebAudio, true);
+      window.addEventListener('keydown', resumeBombermanWebAudio, true);
+      window.addEventListener('touchstart', resumeBombermanWebAudio,
+        { capture: true, passive: true });
+      document.addEventListener('visibilitychange', function() {
+        if (!document.hidden) resumeBombermanWebAudio();
+      });
+
       function isMobileDevice() {
         return /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) ||
           (navigator.maxTouchPoints > 0 && window.matchMedia('(pointer: coarse)').matches);
@@ -132,6 +154,7 @@
         createUnityInstance(canvas, config, (progress) => {
           progressBarFull.style.width = 100 * progress + "%";
         }).then((unityInstance) => {
+          bombermanUnityInstance = unityInstance;
           loadingBar.style.display = "none";
           fullscreenButton.onclick = () => {
             unityInstance.SetFullscreen(1);
