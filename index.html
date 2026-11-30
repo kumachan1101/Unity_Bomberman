@@ -58,11 +58,11 @@
       }
 
       var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/WebGL-20261130-v29.loader.js";
+      var loaderUrl = buildUrl + "/WebGL-20261130-v30.loader.js";
       var config = {
-        dataUrl: buildUrl + "/WebGL-20261130-v29.data",
-        frameworkUrl: buildUrl + "/WebGL-20261130-v29.framework.js",
-        codeUrl: buildUrl + "/WebGL-20261130-v29.wasm",
+        dataUrl: buildUrl + "/WebGL-20261130-v30.data",
+        frameworkUrl: buildUrl + "/WebGL-20261130-v30.framework.js",
+        codeUrl: buildUrl + "/WebGL-20261130-v30.wasm",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "DefaultCompany",
         productName: "Bomberman",
@@ -82,6 +82,89 @@
       // event. A SendMessage round-trip is too late for Safari/iOS and some Android
       // browsers, even though Unity may still report SOUND ON.
       var bombermanAudioStartRequested = false;
+      var bombermanWebEffectFiles = {
+        0: 'Audio/bomb_place_soft.wav',
+        1: 'Audio/bomb_place_soft.wav',
+        2: 'Audio/item_collect_soft.wav',
+        3: 'Audio/explosion_soft.wav'
+      };
+      var bombermanWebEffectBuffers = {};
+      var bombermanWebEffectLoadPromise = null;
+      var bombermanBrowserReadyRequested = false;
+      var bombermanBrowserReadyPlayed = false;
+
+      function decodeBombermanAudio(context, data) {
+        return new Promise(function(resolve, reject) {
+          var settled = false;
+          var succeed = function(buffer) {
+            if (settled) return;
+            settled = true;
+            resolve(buffer);
+          };
+          var fail = function(error) {
+            if (settled) return;
+            settled = true;
+            reject(error);
+          };
+          var pending = context.decodeAudioData(data.slice(0), succeed, fail);
+          if (pending && pending.then) pending.then(succeed).catch(fail);
+        });
+      }
+
+      window.bombermanPlayWebEffect = function(effectId, volumeScale) {
+        var context = window.bombermanUnityAudioContext || null;
+        var buffer = bombermanWebEffectBuffers[effectId];
+        if (!context || context.state !== 'running' || !buffer) return false;
+        try {
+          var source = context.createBufferSource();
+          var gain = context.createGain();
+          source.buffer = buffer;
+          source.playbackRate.value = effectId === 1 ? 0.72 :
+            effectId === 3 ? 0.94 : 1;
+          gain.gain.value = Math.max(0, Math.min(1, volumeScale || 1));
+          source.connect(gain);
+          gain.connect(context.destination);
+          source.start(0);
+          return true;
+        } catch (error) {
+          return false;
+        }
+      };
+
+      function playBombermanBrowserReady() {
+        if (!bombermanBrowserReadyRequested || bombermanBrowserReadyPlayed) return;
+        if (window.bombermanPlayWebEffect(2, 0.34)) {
+          bombermanBrowserReadyPlayed = true;
+          console.log('[BombermanAudio] Browser WAV ready and audible');
+        }
+      }
+
+      function loadBombermanWebEffects(playReady) {
+        bombermanBrowserReadyRequested =
+          bombermanBrowserReadyRequested || !!playReady;
+        var context = window.bombermanUnityAudioContext || null;
+        if (!context) return;
+        if (!bombermanWebEffectLoadPromise) {
+          bombermanWebEffectLoadPromise = Promise.all(
+            Object.keys(bombermanWebEffectFiles).map(function(key) {
+              return fetch(bombermanWebEffectFiles[key])
+                .then(function(response) {
+                  if (!response.ok) throw new Error('audio HTTP ' + response.status);
+                  return response.arrayBuffer();
+                })
+                .then(function(data) { return decodeBombermanAudio(context, data); })
+                .then(function(buffer) { bombermanWebEffectBuffers[key] = buffer; });
+            })
+          ).then(function() {
+            console.log('[BombermanAudio] Browser WAV effects loaded');
+            playBombermanBrowserReady();
+          }).catch(function(error) {
+            console.warn('[BombermanAudio] Browser WAV load failed: ' + error);
+          });
+        } else {
+          bombermanWebEffectLoadPromise.then(playBombermanBrowserReady);
+        }
+      }
 
       function notifyBombermanAudio(methodName) {
         try {
@@ -114,11 +197,13 @@
           notifyBombermanAudio('UnlockAudioFromBrowserGesture');
           return;
         }
+        loadBombermanWebEffects(explicitStart);
 
         var confirmReady = function() {
           window.bombermanAudioContextState = context.state;
           if (context.state === 'running') {
             if (bombermanAudioStartRequested) showBombermanAudioReady();
+            playBombermanBrowserReady();
             notifyBombermanAudio('ConfirmBrowserAudioRunning');
           }
         };
@@ -218,7 +303,7 @@
       };
       document.body.appendChild(script);
     </script>
-      <div id="release-info" aria-label="公開情報">公開日: 2026-11-30<br>Version v1.8.3</div>
+      <div id="release-info" aria-label="公開情報">公開日: 2026-11-30<br>Version v1.9.0</div>
     <button id="audio-unlock-button" type="button">🔊 タップして音声を開始</button>
 </body>
 </html>
