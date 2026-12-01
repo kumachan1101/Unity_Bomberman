@@ -58,11 +58,11 @@
       }
 
       var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/WebGL-20261201-v39.loader.js";
+      var loaderUrl = buildUrl + "/WebGL-20261202-v40.loader.js";
       var config = {
-        dataUrl: buildUrl + "/WebGL-20261201-v39.data",
-        frameworkUrl: buildUrl + "/WebGL-20261201-v39.framework.js",
-        codeUrl: buildUrl + "/WebGL-20261201-v39.wasm",
+        dataUrl: buildUrl + "/WebGL-20261202-v40.data",
+        frameworkUrl: buildUrl + "/WebGL-20261202-v40.framework.js",
+        codeUrl: buildUrl + "/WebGL-20261202-v40.wasm",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "DefaultCompany",
         productName: "Bomberman",
@@ -81,7 +81,6 @@
       // Resume Unity's own Web Audio context directly inside the trusted browser
       // event. A SendMessage round-trip is too late for Safari/iOS and some Android
       // browsers, even though Unity may still report SOUND ON.
-      var bombermanAudioStartRequested = false;
       var bombermanWebEffectFiles = {
         0: 'Audio/bomb_place_soft.wav',
         1: 'Audio/bomb_place_soft.wav',
@@ -206,20 +205,15 @@
         }
       }
 
-      function showBombermanAudioReady() {
-        var button = document.querySelector('#audio-unlock-button');
-        if (button) {
-          button.textContent = '🔊 音声 ON';
-          button.classList.add('audio-ready');
-          window.setTimeout(function() { button.classList.add('audio-hidden'); }, 1100);
-        }
-      }
-
       function resumeBombermanWebAudio(event) {
         var trustedStart = !!event;
         if (trustedStart) {
-          bombermanAudioStartRequested = true;
-          notifyBombermanAudio('EnableAudioFromBrowserButton');
+          notifyBombermanAudio('EnableAudioFromBrowserGesture');
+          if (canvas && canvas.focus) {
+            if (!canvas.hasAttribute('tabindex')) canvas.setAttribute('tabindex', '0');
+            try { canvas.focus({ preventScroll: true }); }
+            catch (focusError) { canvas.focus(); }
+          }
         }
         var unityContext = window.bombermanUnityAudioContext || null;
         var context = getBombermanEffectContext(!!event);
@@ -232,7 +226,6 @@
         var confirmReady = function() {
           window.bombermanAudioContextState = context.state;
           if (context.state === 'running') {
-            if (bombermanAudioStartRequested) showBombermanAudioReady();
             playBombermanBrowserReady();
             notifyBombermanAudio('ConfirmBrowserAudioRunning');
           }
@@ -336,8 +329,7 @@
       };
       document.body.appendChild(script);
     </script>
-      <div id="release-info" aria-label="公開情報">公開日: 2026-12-01 / v1.10.2</div>
-    <button id="audio-unlock-button" type="button">🔊 タップして音声を開始</button>
+      <div id="release-info" aria-label="公開情報">公開日: 2026-12-02 / v1.10.3</div>
     <script>(function(){var f=document.querySelector('#unity-footer');var r=document.querySelector('#release-info');if(f&&r)f.appendChild(r);})();</script>
 </body>
 </html>
