@@ -58,11 +58,11 @@
       }
 
       var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/WebGL-20261205-v54.loader.js";
+      var loaderUrl = buildUrl + "/WebGL-20261205-v55.loader.js";
       var config = {
-        dataUrl: buildUrl + "/WebGL-20261205-v54.data",
-        frameworkUrl: buildUrl + "/WebGL-20261205-v54.framework.js",
-        codeUrl: buildUrl + "/WebGL-20261205-v54.wasm",
+        dataUrl: buildUrl + "/WebGL-20261205-v55.data",
+        frameworkUrl: buildUrl + "/WebGL-20261205-v55.framework.js",
+        codeUrl: buildUrl + "/WebGL-20261205-v55.wasm",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "DefaultCompany",
         productName: "Bomberman",
@@ -84,7 +84,7 @@
       var bombermanWebEffectFiles = {
         0: 'Audio/bomb_place_soft.wav',
         1: 'Audio/bomb_place_soft.wav',
-        2: 'Audio/item_collect_soft.wav',
+        2: 'Audio/item_collect_soft.wav?v=2',
         3: 'Audio/explosion_soft.wav'
       };
       var bombermanWebEffectBuffers = {};
@@ -169,7 +169,7 @@
           source.playbackRate.value = effectId === 1 ? 0.72 :
             effectId === 3 ? 0.94 : 1;
           var boost = effectId === 3 ? 1.85 : effectId === 0 ? 1.55 :
-            effectId === 2 ? 1.4 : 1.25;
+            effectId === 2 ? 1 : 1.25;
           gain.gain.value = Math.max(0, Math.min(2.2, (volumeScale || 1) * boost));
           compressor.threshold.value = -18;
           compressor.knee.value = 12;
@@ -358,7 +358,7 @@
       };
       document.body.appendChild(script);
     </script>
-      <div id="release-info" aria-label="公開情報">公開日: 2026-12-05 / v1.11.2</div>
+      <div id="release-info" aria-label="公開情報">公開日: 2026-12-05 / v1.11.3</div>
     <script>(function(){var c=document.querySelector('#unity-container');var r=document.querySelector('#release-info');if(c&&r)c.appendChild(r);})();</script>
 </body>
 </html>
